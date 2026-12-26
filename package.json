@@ -1,0 +1,85 @@
+{
+  "name": "proxlab-studio",
+  "version": "1.0.0",
+  "description": "ProxLab Studio — Full-Featured Visual GUI for Proxmark3 Easy & Iceman Firmware",
+  "main": "dist-electron/main.js",
+  "author": "ProxLab Studio Contributors",
+  "license": "MIT",
+  "keywords": [
+    "proxmark3",
+    "proxmark3-easy",
+    "iceman",
+    "rfid",
+    "nfc",
+    "mifare",
+    "t5577",
+    "electron",
+    "gui"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && tsc -p tsconfig.node.json && electron .\"",
+    "build:electron": "tsc -p tsconfig.node.json",
+    "build": "vite build && npm run build:electron",
+    "dist:portable": "npm run build && electron-builder --win portable dir",
+    "start": "npm run build:electron && electron ."
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.proxlab.studio",
+    "productName": "ProxLab Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "pm3-runtime",
+        "to": "pm3-runtime",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-Portable.${ext}"
+    }
+  }
+}

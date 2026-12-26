@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs & packaged executables
+dist/
+dist-electron/
+release/
+
+# Local Proxmark3 runtime binaries, DLLs, dictionaries & firmware ELFs
+# (Users bundle their own via scripts/bundle-runtime.ps1 — keep only the command tree index)
+pm3-runtime/*
+!pm3-runtime/command-tree.json
+
+# Proxmark3 logs & local vault/dumps
+.proxmark3/
+*.bin
+*.eml
+*.pm3
+*.trace
+*.log
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.local
+.vscode/*
+!.vscode/extensions.json
